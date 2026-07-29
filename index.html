@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Comptoir Sabora | Restaurant à Libourne</title>
+  
+  <!-- Fonts Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --primary: #c2593f;        /* Terre cuite chaleureuse / Épice */
+      --primary-dark: #a03e27;
+      --secondary: #d4a359;      /* Ocre / Or chaud */
+      --bg-light: #faf7f2;       /* Crème doux */
+      --bg-card: #ffffff;
+      --text-dark: #2c2523;      /* Anthracite chaud */
+      --text-muted: #665e5a;
+      --accent: #2e4a3e;         /* Vert sauge pour contrastes nature */
+      
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --shadow-sm: 0 4px 12px rgba(44, 37, 35, 0.05);
+      --shadow-md: 0 8px 24px rgba(44, 37, 35, 0.08);
+      --shadow-lg: 0 16px 32px rgba(44, 37, 35, 0.12);
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title span {
+      font-family: var(--font-body);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-title h2 {
+      font-size: 2.8rem;
+      color: var(--text-dark);
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 2px;
+      background-color: var(--secondary);
+    }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(194, 89, 63, 0.3);
+    }
+
+    .btn-outline {
+      border-color: #fff;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-outline:hover {
+      background-color: #fff;
+      color: var(--text-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       NAVIGATION
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 12px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .navbar.scrolled .logo {
+      color: var(--text-dark);
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    .navbar.scrolled .nav-links a {
+      color: var(--text-dark);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+    }
+
+    .navbar.scrolled .hamburger {
+      color: var(--text-dark);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      height: 100vh;
+      min-height: 650px;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), 
+                  url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 0 20px;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-badge i {
+      color: #ffc107;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 35px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       À PROPOS
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image img {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      object-fit: cover;
+      width: 100%;
+      height: 480px;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -25px;
+      right: -25px;
+      background-color: var(--primary);
+      color: #fff;
+      padding: 25px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .about-badge .number {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .about-badge .text {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .about-text h3 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .highlight-item i {
+      color: var(--primary);
+      background-color: rgba(194, 89, 63, 0.1);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       MENU
+       ========================================================================== */
+    .menu-section {
+      background-color: #fff;
+    }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 24px;
+      background: none;
+      border: 1px solid #e0dcd5;
+      border-radius: 30px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background-color: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-card {
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border: 1px solid rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .menu-card-img {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .menu-card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .menu-card-title {
+      font-size: 1.4rem;
+      color: var(--text-dark);
+    }
+
+    .menu-card-price {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .menu-card-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+
+    .menu-card-tag {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      background-color: rgba(46, 74, 62, 0.1);
+      color: var(--accent);
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       AVIS
+       ========================================================================== */
+    .reviews-section {
+      background: linear-gradient(to bottom, var(--bg-light), #f3ede2);
+      position: relative;
+    }
+
+    .rating-summary {
+      text-align: center;
+      margin-bottom: 50px;
+      background: #fff;
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .rating-number {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1;
+    }
+
+    .stars {
+      color: #ffc107;
+      font-size: 1.2rem;
+      margin: 8px 0;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .review-card {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .review-card::before {
+      content: '“';
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-family: var(--font-heading);
+      font-size: 5rem;
+      color: rgba(194, 89, 63, 0.1);
+      line-height: 1;
+    }
+
+    .review-text {
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+      font-size: 0.98rem;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .author-info h4 {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .author-info span {
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    /* ==========================================================================
+       HORAIRES ET CONTACT
+       ========================================================================== */
+    .contact-section {
+      background-color: #fff;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .info-card {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: rgba(194, 89, 63, 0.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .info-content h3 {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .info-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .hours-table td {
+      padding: 6px 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .hours-table tr.today {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .map-container {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      height: 100%;
+      min-height: 380px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    footer {
+      background-color: var(--text-dark);
+      color: #fff;
+      padding: 60px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand h2 {
+      font-size: 2.2rem;
+      color: #fff;
+      margin-bottom: 15px;
+    }
+
+    .footer-brand p {
+      color: #a09893;
+      max-width: 350px;
+      font-size: 0.95rem;
+    }
+
+    .footer-links h3 {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      color: var(--secondary);
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #a09893;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .social-links a:hover {
+      background-color: var(--primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      text-align: center;
+      color: #777;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       KEYFRAMES & RESPONSIVE
+       ========================================================================== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 992px) {
+      .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-image {
+        order: -1;
+      }
+      .about-badge {
+        right: 10px;
+        bottom: -10px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.8rem; }
+      .section-title h2 { font-size: 2.2rem; }
+      
+      .hamburger {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: #fff;
+        flex-direction: column;
+        justify-content: center;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: var(--transition);
+        padding: 40px;
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .nav-links a {
+        color: var(--text-dark) !important;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="logo">Le Comptoir <span>Sabora</span></a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#avis">Avis</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="accueil">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-star"></i> 5,0 sur Google (5 avis)
+      </div>
+      <h1>Le Comptoir Sabora</h1>
+      <p>Une cuisine savoureuse, généreuse et faite cœur au centre historique de Libourne. Venez partager un moment chaleureux et humain.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-primary"><i class="fas fa-utensils"></i> Découvrir le Carte</a>
+        <a href="#contact" class="btn btn-outline"><i class="fas fa-location-dot"></i> Nous Trouver</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="section-padding" id="apropos">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="section-title" style="text-align: left;">
+            <span>Bienvenue chez vous</span>
+            <h2>Une passion gourmande & humaine</h2>
+          </div>
+          <p>Niché sur la magnifique Place Abel Surchamp à Libourne, <strong>Le Comptoir Sabora</strong> est une adresse gourmande où la qualité rime avec convivialité.</p>
+          <p>Notre équipe vous accueille avec le sourire pour vous faire découvrir une cuisine inspirée, élaborée avec des produits frais et de saison. Que ce soit pour un déjeuner rapide, un repas sur place en terrasse ou une pause gourmande, nous mettons tout notre cœur à régaler vos yeux et vos papilles.</p>
+          
+          <div class="highlights">
+            <div class="highlight-item">
+              <i class="fas fa-heart"></i>
+              <span>Accueil chaleureux</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-leaf"></i>
+              <span>Produits frais & locaux</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-coins"></i>
+              <span>Excellent rapport Q/P</span>
+            </div>
+            <div class="highlight-item">
+              <i class="fas fa-chair"></i>
+              <span>Terrase agréable</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Intérieur chaleureux du restaurant">
+          <div class="about-badge">
+            <div class="number">100%</div>
+            <div class="text">Fait Maison & Passion</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section class="section-padding menu-section" id="menu">
+    <div class="container">
+      <div class="section-title">
+        <span>Gourmandises & Saveurs</span>
+        <h2>Notre Carte</h2>
+      </div>
+
+      <div class="menu-tabs">
+        <button class="tab-btn active" onclick="filterMenu('all')">Tout</button>
+        <button class="tab-btn" onclick="filterMenu('plats')">Plats Chauds</button>
+        <button class="tab-btn" onclick="filterMenu('salades')">Salades Fraîcheur</button>
+        <button class="tab-btn" onclick="filterMenu('desserts')">Desserts & Douceurs</button>
+      </div>
+
+      <div class="menu-grid">
+        <!-- Plat 1 -->
+        <div class="menu-card" data-category="plats">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Pièce de Bœuf Grillée" class="menu-card-img">
+          <div class="menu-card-body">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Pièce du Boucher Grillée</h3>
+              <span class="menu-card-price">18,50 €</span>
+            </div>
+            <p class="menu-card-desc">Viande tendre sélectionnée localement, sauce marchand de vin maison, frites fraîches et salade croquante.</p>
+            <span class="menu-card-tag">Spécialité</span>
+          </div>
+        </div>
+
+        <!-- Plat 2 -->
+        <div class="menu-card" data-category="plats">
+          <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=600&q=80" alt="Parmentier de Canard" class="menu-card-img">
+          <div class="menu-card-body">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Parmentier de Canard Confit</h3>
+              <span class="menu-card-price">16,90 €</span>
+            </div>
+            <p class="menu-card-desc">Effiloché de canard confit du Sud-Ouest, écrasé de pommes de terre maison à l'huile de truffe et noisettes perforées.</p>
+            <span class="menu-card-tag">Terroir</span>
+          </div>
+        </div>
+
+        <!-- Salade 1 -->
+        <div class="menu-card" data-category="salades">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="Salade Gourmande Sabora" class="menu-card-img">
+          <div class="menu-card-body">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">La Salade Sabora</h3>
+              <span class="menu-card-price">14,50 €</span>
+            </div>
+            <p class="menu-card-desc">Mélange de jeunes pousses, toast de chèvre chaud au miel de région, noix fraîches, figues séchées et vinaigrette framboise.</p>
+            <span class="menu-card-tag">Incontournable</span>
+          </div>
+        </div>
+
+        <!-- Salade 2 -->
+        <div class="menu-card" data-category="salades">
+          <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80" alt="Poke Bowl Saumon Frais" class="menu-card-img">
+          <div class="menu-card-body">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Bowl Atlantique</h3>
+              <span class="menu-card-price">15,90 €</span>
+            </div>
+            <p class="menu-card-desc">Saumon mariné aux agrumes, riz vinaigré, avocat, mangue, fèves d'édamame et graines de sésame torréfiées.</p>
+            <span class="menu-card-tag">Frais & Léger</span>
+          </div>
+        </div>
+
+        <!-- Dessert 1 -->
+        <div class="menu-card" data-category="desserts">
+          <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" alt="Brioche Perdue" class="menu-card-img">
+          <div class="menu-card-body">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Brioche Perdue Caramel</h3>
+              <span class="menu-card-price">7,50 €</span>
+            </div>
+            <p class="menu-card-desc">Brioche artisanale dorée au beurre, caramel au beurre salé maison et boule de glace vanille de Madagascar.</p>
+            <span class="menu-card-tag">Fait Maison</span>
+          </div>
+        </div>
+
+        <!-- Dessert 2 -->
+        <div class="menu-card" data-category="desserts">
+          <img src="https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=600&q=80" alt="Tartelette Citron Meringuée" class="menu-card-img">
+          <div class="menu-card-body">
+            <div class="menu-card-header">
+              <h3 class="menu-card-title">Tarte Citron Meringuée</h3>
+              <span class="menu-card-price">6,90 €</span>
+            </div>
+            <p class="menu-card-desc">Pâte sablée pure beurre, crème citron jaune & vert acidulée et meringue italienne légèrement flambée.</p>
+            <span class="menu-card-tag">Classique</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AVIS CLIENTS -->
+  <section class="section-padding reviews-section" id="avis">
+    <div class="container">
+      <div class="section-title">
+        <span>Ils sont venus nous voir</span>
+        <h2>Avis de nos clients</h2>
+      </div>
+
+      <div class="rating-summary">
+        <div class="rating-number">5.0</div>
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Basé sur les avis certifiés Google Maps</p>
+      </div>
+
+      <div class="reviews-grid">
+        <!-- Avis 1 -->
+        <div class="review-card">
+          <p class="review-text">"Je recommande ce petit restaurant, on y mange très bien, l'accueil est chaleureux et humain et le lieu est très agréable. Le rapport qualité prix est excellent. J'y retournerai sans hésiter."</p>
+          <div class="review-author">
+            <div class="author-avatar">J</div>
+            <div class="author-info">
+              <h4>Johanne DELCROS</h4>
+              <span>Local Guide · 5 avis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Avis 2 -->
+        <div class="review-card">
+          <p class="review-text">"Mon mari et moi avons été très bien accueillis par une petite équipe chaleureuse dans un lieu agréable. Nos yeux et nos papilles se sont régalés 😌👍!!! Nous avons mangé un plat chaud et une salade, il n’y a plus qu’à goûter le reste de la carte qui donne très envie 😉. Nous recommandons!!"</p>
+          <div class="review-author">
+            <div class="author-avatar">M</div>
+            <div class="author-info">
+              <h4>Marie-Noëlle RICHETIN</h4>
+              <span>7 avis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Avis 3 -->
+        <div class="review-card">
+          <p class="review-text">"Accueil au top et plats excellents. Nous avons passé un très bon moment et nous reviendrons avec grand plaisir."</p>
+          <div class="review-author">
+            <div class="author-avatar">B</div>
+            <div class="author-info">
+              <h4>Brigitte Dp</h4>
+              <span>Local Guide · 32 avis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORAIRES ET CONTACT -->
+  <section class="section-padding contact-section" id="contact">
+    <div class="container">
+      <div class="section-title">
+        <span>Où nous trouver</span>
+        <h2>Horaires & Contact</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          
+          <div class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-location-dot"></i>
+            </div>
+            <div class="info-content">
+              <h3>Adresse</h3>
+              <p>15 Pl. Abel Surchamp, 33500 Libourne</p>
+              <p style="font-size: 0.85rem; color: #888; margin-top: 4px;">Code Plus : WQ74+X6 Libourne</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="info-content" style="width: 100%;">
+              <h3>Horaires d'ouverture</h3>
+              <table class="hours-table">
+                <tr>
+                  <td>Lundi - Samedi</td>
+                  <td style="text-align: right;">11:30 - 21:30</td>
+                </tr>
+                <tr class="today">
+                  <td>Dimanche</td>
+                  <td style="text-align: right;">Fermé</td>
+                </tr>
+              </table>
+              <p style="margin-top: 10px; font-size: 0.85rem; color: var(--primary); font-weight: 600;">
+                <i class="fas fa-circle-check"></i> Repas sur place
+              </p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="info-content">
+              <h3>Réservation & Renseignements</h3>
+              <p>Pour réserver votre table ou commander, rendez-vous directement sur place ou contactez-nous.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="map-container">
+          <!-- Google Maps Iframe centré sur la Place Abel Surchamp à Libourne -->
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2829.027209141697!2d-0.24719002342939988!3d44.91264897107028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12aa317ef36e6907%3A0x6b82ff636d767115!2sPl.%20Abel%20Surchamp%2C%2033500%20Libourne!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>Le Comptoir Sabora</h2>
+          <p>Votre étape gourmande au cœur de Libourne. Une cuisine sincère, chaleureuse et élaborée avec passion.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Tripadvisor"><i class="fab fa-tripadvisor"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#menu">Notre Menu</a></li>
+            <li><a href="#avis">Avis Clients</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="#">Repas sur place</a></li>
+            <li><a href="#">Terrasse</a></li>
+            <li><a href="#">Privatisation</a></li>
+            <li><a href="#">Événements</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Le Comptoir Sabora - 15 Pl. Abel Surchamp, 33500 Libourne. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT INTEGRATED -->
+  <script>
+    // Navigation fluide & effet navbar scroll
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Menu Mobile Toggle
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      const icon = hamburger.querySelector('i');
+      if(navLinks.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      } else {
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    });
+
+    // Fermer le menu mobile au clic d'un lien
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        const icon = hamburger.querySelector('i');
+        if(icon) {
+          icon.classList.remove('fa-xmark');
+          icon.classList.add('fa-bars');
+        }
+      });
+    });
+
+    // Filtrage du Menu
+    function filterMenu(category) {
+      const cards = document.querySelectorAll('.menu-card');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      // Gestion des boutons actifs
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // Filtrage des éléments
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+          setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, 50);
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(10px)';
+          setTimeout(() => {
+            card.style.display = 'none';
+          }, 300);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
